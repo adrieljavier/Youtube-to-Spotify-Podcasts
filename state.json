@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T17:14:15+00:00",
+  "updated_at": "2026-11-29T19:25:45+00:00",
   "version": 1,
   "videos": {
     "-EVi9p4Dp10": {
@@ -581,6 +581,14 @@
       "skip_reason": "before backfill cutoff",
       "status": "skipped",
       "title": "The Power of the Gospel | Steve Abraham"
+    },
+    "Aq1tVJ9RK9g": {
+      "attempts": 0,
+      "first_seen": "2026-11-29T19:25:45+00:00",
+      "published": "2026-11-29T18:13:06+00:00",
+      "skip_reason": "title does not match the sermon pattern '\\\\|'",
+      "status": "skipped",
+      "title": "New Life Worship Experience"
     },
     "BGVsw2ym5tM": {
       "attempts": 0,
