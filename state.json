@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T21:06:24+00:00",
+  "updated_at": "2026-12-17T21:33:50+00:00",
   "version": 1,
   "videos": {
     "-EVi9p4Dp10": {
@@ -967,9 +967,9 @@
       "title": "The Gospel is meant to be shared, not meant to be kept our ourselves. It is the GREATEST news ever!"
     },
     "K2QB30Xdirg": {
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-17T21:04:08+00:00",
-      "last_attempt": "2026-12-17T21:06:24+00:00",
+      "last_attempt": "2026-12-17T21:33:50+00:00",
       "last_error": "No player client could download K2QB30Xdirg (tried: android, mweb, web_safari, tv, default, android_vr). Last error: ERROR: unable to download video data: HTTP Error 403: Forbidden",
       "published": "2026-12-13T18:16:37+00:00",
       "status": "queued",
@@ -1788,9 +1788,9 @@
       "title": "PASTOR ANDREW CARROLL // WALKING IN THE DARK"
     },
     "bYhgIOKVdTg": {
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-11-29T17:14:15+00:00",
-      "last_attempt": "2026-12-17T21:04:50+00:00",
+      "last_attempt": "2026-12-17T21:32:33+00:00",
       "last_error": "No player client could download bYhgIOKVdTg (tried: android, mweb, web_safari, tv, default, android_vr). Last error: ERROR: unable to download video data: HTTP Error 403: Forbidden",
       "published": "2026-11-29T16:31:38+00:00",
       "status": "queued",
@@ -2528,9 +2528,9 @@
       "title": "PASTOR STEVE ABRAHAM // OVERWHELMED BUT NOT OVERCOME"
     },
     "rqlicYLYXZ0": {
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-17T21:04:08+00:00",
-      "last_attempt": "2026-12-17T21:05:32+00:00",
+      "last_attempt": "2026-12-17T21:33:11+00:00",
       "last_error": "No player client could download rqlicYLYXZ0 (tried: android, mweb, web_safari, tv, default, android_vr). Last error: ERROR: unable to download video data: HTTP Error 403: Forbidden",
       "published": "2026-12-06T18:16:35+00:00",
       "status": "queued",
