@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T19:25:45+00:00",
+  "updated_at": "2026-12-17T21:06:24+00:00",
   "version": 1,
   "videos": {
     "-EVi9p4Dp10": {
@@ -966,6 +966,15 @@
       "status": "skipped",
       "title": "The Gospel is meant to be shared, not meant to be kept our ourselves. It is the GREATEST news ever!"
     },
+    "K2QB30Xdirg": {
+      "attempts": 1,
+      "first_seen": "2026-12-17T21:04:08+00:00",
+      "last_attempt": "2026-12-17T21:06:24+00:00",
+      "last_error": "No player client could download K2QB30Xdirg (tried: android, mweb, web_safari, tv, default, android_vr). Last error: ERROR: unable to download video data: HTTP Error 403: Forbidden",
+      "published": "2026-12-13T18:16:37+00:00",
+      "status": "queued",
+      "title": "It Just Takes OthNiEl | Series: The Story Changer | Judges 3:7-11 | Steve Abraham"
+    },
     "KAB8iQJ25NA": {
       "attempts": 0,
       "first_seen": "2026-08-06T23:31:08+00:00",
@@ -1779,12 +1788,13 @@
       "title": "PASTOR ANDREW CARROLL // WALKING IN THE DARK"
     },
     "bYhgIOKVdTg": {
-      "attempts": 0,
+      "attempts": 1,
       "first_seen": "2026-11-29T17:14:15+00:00",
-      "published": "2026-11-29T16:28:08+00:00",
-      "skip_reason": "title does not match the sermon pattern '\\\\|'",
-      "status": "skipped",
-      "title": "New Life Worship Experience"
+      "last_attempt": "2026-12-17T21:04:50+00:00",
+      "last_error": "No player client could download bYhgIOKVdTg (tried: android, mweb, web_safari, tv, default, android_vr). Last error: ERROR: unable to download video data: HTTP Error 403: Forbidden",
+      "published": "2026-11-29T16:31:38+00:00",
+      "status": "queued",
+      "title": "Voices of Leadership | Tony Lyons, Jennifer Whitted, Terrell Penny"
     },
     "bZPtMNKsxHQ": {
       "attempts": 0,
@@ -2516,6 +2526,15 @@
       "skip_reason": "before backfill cutoff",
       "status": "skipped",
       "title": "PASTOR STEVE ABRAHAM // OVERWHELMED BUT NOT OVERCOME"
+    },
+    "rqlicYLYXZ0": {
+      "attempts": 1,
+      "first_seen": "2026-12-17T21:04:08+00:00",
+      "last_attempt": "2026-12-17T21:05:32+00:00",
+      "last_error": "No player client could download rqlicYLYXZ0 (tried: android, mweb, web_safari, tv, default, android_vr). Last error: ERROR: unable to download video data: HTTP Error 403: Forbidden",
+      "published": "2026-12-06T18:16:35+00:00",
+      "status": "queued",
+      "title": "Breaking the Label of Your Past | Series: The Story Changer | John 20:24-29 | Steve Abraham"
     },
     "s1D4Ecoz7sY": {
       "attempts": 0,
