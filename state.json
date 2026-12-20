@@ -1,6 +1,6 @@
 {
   "discovery_failures": 0,
-  "updated_at": "2026-12-20T13:50:02+00:00",
+  "updated_at": "2026-12-20T17:58:43+00:00",
   "version": 1,
   "videos": {
     "-EVi9p4Dp10": {
@@ -705,6 +705,14 @@
       "skip_reason": "before backfill cutoff",
       "status": "skipped",
       "title": "Guest Speaker Pastor Tyran Meredith"
+    },
+    "E0uY6_kbaTM": {
+      "attempts": 0,
+      "first_seen": "2026-12-20T17:58:43+00:00",
+      "published": "2026-12-20T16:28:08+00:00",
+      "skip_reason": "title does not match the sermon pattern '\\\\|'",
+      "status": "skipped",
+      "title": "New Life Worship Experience"
     },
     "E436SoWwI2Q": {
       "attempts": 0,
