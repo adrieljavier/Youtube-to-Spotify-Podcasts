@@ -1,8 +1,16 @@
 {
   "discovery_failures": 0,
-  "updated_at": "2026-12-20T17:58:43+00:00",
+  "updated_at": "2026-12-20T19:10:11+00:00",
   "version": 1,
   "videos": {
+    "-0rcMb9jV90": {
+      "attempts": 0,
+      "first_seen": "2026-12-20T19:10:11+00:00",
+      "published": "2026-12-20T18:13:02+00:00",
+      "skip_reason": "title does not match the sermon pattern '\\\\|'",
+      "status": "skipped",
+      "title": "New Life Worship Experience"
+    },
     "-EVi9p4Dp10": {
       "attempts": 0,
       "first_seen": "2026-08-06T23:31:08+00:00",
