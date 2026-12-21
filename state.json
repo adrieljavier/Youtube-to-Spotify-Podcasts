@@ -1,15 +1,16 @@
 {
   "discovery_failures": 0,
-  "updated_at": "2026-12-21T18:15:50+00:00",
+  "updated_at": "2026-12-21T19:14:34+00:00",
   "version": 1,
   "videos": {
     "-0rcMb9jV90": {
-      "attempts": 0,
+      "attempts": 1,
       "first_seen": "2026-12-20T19:10:11+00:00",
-      "published": "2026-12-20T18:13:02+00:00",
-      "skip_reason": "title does not match the sermon pattern '\\\\|'",
-      "status": "skipped",
-      "title": "New Life Worship Experience"
+      "last_attempt": "2026-12-21T19:14:34+00:00",
+      "last_error": "No player client could download -0rcMb9jV90 (tried: android, mweb, web_safari, tv, default, android_vr). Last error: ERROR: unable to download video data: HTTP Error 403: Forbidden",
+      "published": "2026-12-20T18:16:35+00:00",
+      "status": "queued",
+      "title": "He Will Be Called... | Series: Name Above | Isaiah 9:2, 6 | Steve Abraham"
     },
     "-EVi9p4Dp10": {
       "attempts": 0,
