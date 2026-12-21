@@ -158,6 +158,19 @@ stopped, and the follow-up `start` (`launchctl load`) then fails with
 Use `launchctl kickstart -k gui/$(id -u)/actions.runner.adrieljavier-Youtube-to-Spotify-Podcasts.MacBook_Pro`
 if you ever do need to restart it.
 
+**The runner must restart itself.** GitHub's installer writes a LaunchAgent
+without `KeepAlive`, so when the runner quit on "session is invalid" on
+2026-11-30 it stayed down until the Mac rebooted on 2026-12-17. `KeepAlive` and
+`ThrottleInterval` (60 s) were added by hand on 2026-12-21. Running
+`svc.sh install` again rewrites the file, so add them back afterwards:
+
+```bash
+P=~/Library/LaunchAgents/actions.runner.adrieljavier-Youtube-to-Spotify-Podcasts.MacBook_Pro.plist
+plutil -replace KeepAlive -bool true "$P" && plutil -replace ThrottleInterval -integer 60 "$P"
+```
+
+Then `launchctl bootout` and `launchctl bootstrap` it to load the change.
+
 ---
 
 ## Then run it
