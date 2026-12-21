@@ -335,8 +335,12 @@ def main(argv=None) -> int:
     published, waiting, failed = [], [], []
     limit = args.limit or int(cfg.get("run.max_episodes_per_run", 4))
     finish_cap = int(cfg.get("run.max_finish_per_run", 12))
-    max_attempts = int(cfg.get("run.max_attempts", 5))
-    pending = state.pending()
+    # Quick retries first, then one a day. Five quick failures fit inside a
+    # single evening, so parking on those alone let one YouTube change drop
+    # three sermons for good while later runs went green (Dec 17, 2026).
+    quick_attempts = int(cfg.get("run.max_attempts", 5))
+    max_attempts = quick_attempts + int(cfg.get("run.daily_retries", 14))
+    pending = state.pending(slow_after=quick_attempts)
 
     # Two separate budgets. Downloading, transcoding and uploading an episode
     # takes minutes; finishing one whose audio is already on archive.org takes

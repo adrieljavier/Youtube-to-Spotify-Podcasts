@@ -436,7 +436,7 @@ never repeats expensive work:
 | `uploaded` | audio on archive.org, feed entry pending | resumes at the feed step |
 | `published` | live in the feed | never touched again |
 | `skipped` | filtered out, or before the cutoff | re-judged only if renamed |
-| `parked` | failed `max_attempts` times | ignored until `--retry` |
+| `parked` | failed `max_attempts` times, then `daily_retries` daily tries | ignored until `--retry` |
 
 `state.json` is committed after every episode, so a cancelled job keeps
 everything that succeeded. The feed is validated as well-formed XML before it is
@@ -493,18 +493,18 @@ nothing. Trigger a run by hand if it can't wait.
 **"Sign in to confirm you're not a bot", "HTTP Error 403", or "The page needs to
 be reloaded"** — YouTube rotated which player clients work. Reorder
 `youtube.player_clients` in `config.yml`; the comment above that list explains
-how to figure out which client currently works. Re-measured 2026-08-25 after
-YouTube broke `android_vr` on 2026-08-17 (it started returning 403 on every
-video, including ones already published) — `android` was the only client
-still serving audio. Expect to revisit this every few months. It is the one
+how to figure out which client currently works. Re-measured 2026-12-21:
+`default` and `mweb` work, the rest do not. Expect to revisit this every few months. It is the one
 foreseeable maintenance task, and the price of the zero-budget constraint.
 
 If every configured client fails, check whether a newer yt-dlp release exists
-before assuming the channel itself is blocked — `pip index versions yt-dlp`
-lags behind real PyPI on this machine (confirm against
-`https://pypi.org/pypi/yt-dlp/json` directly), and a stale yt-dlp can fail to
-extract YouTube's current signature scheme across every client at once
-("The page needs to be reloaded" on all of them is the symptom).
+before assuming the channel itself is blocked: compare the version printed by
+the "Install dependencies" step with `https://pypi.org/pypi/yt-dlp/json`. If
+the installed one is older, the runner's Python is too old for the current
+release. pip hides newer versions that the running Python cannot use, which
+looks like a stale mirror but isn't. That is what caused the 403s on every
+client from 2026-11-29 to 2026-12-21: macOS's Python 3.9 had frozen yt-dlp at
+2025.10.14. The workflow now picks Python 3.11 or newer.
 
 **`Operation not permitted` in the runner log** — it is in a TCC-protected
 folder. Move it to `~/actions-runner`.

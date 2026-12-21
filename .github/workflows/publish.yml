@@ -78,18 +78,41 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           # Full history so the commit step can rebase cleanly if needed.
           fetch-depth: 0
 
       - name: Check prerequisites
         run: |
-          if ! command -v python3 >/dev/null 2>&1; then
-            echo "::error::python3 not found on this runner. Install it, or run: xcode-select --install"
+          # yt-dlp needs Python 3.11+, and macOS's own python3 is 3.9. Pick a
+          # new enough one explicitly; on 3.9 pip quietly installs a yt-dlp so
+          # old that YouTube refuses every download (Nov 29 - Dec 21, 2026).
+          PY=""
+          for v in 3.14 3.13 3.12 3.11; do
+            if command -v "python$v" >/dev/null 2>&1 && "python$v" -c 'import venv, ssl' 2>/dev/null; then
+              PY="$(command -v "python$v")"
+              break
+            fi
+          done
+          if [ -z "$PY" ] && command -v uv >/dev/null 2>&1; then
+            uv python install 3.12
+            PY="$(uv python find 3.12)"
+          fi
+          if [ -z "$PY" ]; then
+            echo "::error::No Python 3.11 or newer on this runner. Run: uv python install 3.12"
             exit 1
           fi
-          python3 --version
+          "$PY" --version
+          echo "PIPELINE_PYTHON=$PY" >> "$GITHUB_ENV"
+
+          # yt-dlp runs YouTube's signature scripts in node. Some clients work
+          # without it, so its absence is a warning rather than a failure.
+          if command -v node >/dev/null 2>&1; then
+            echo "node $(node --version)"
+          else
+            echo "::warning::node not found. YouTube downloads will be less reliable."
+          fi
 
           # ffmpeg is NOT a prerequisite: requirements.txt includes
           # imageio-ffmpeg, which ships its own build with libmp3lame, and
@@ -103,11 +126,23 @@ jobs:
 
       - name: Install dependencies
         run: |
-          # The self-hosted runner keeps its working directory between runs, so
-          # this virtualenv is created once and reused — later runs are quick.
-          python3 -m venv .venv-runner
+          # Rebuilt from scratch so it can never keep an older Python.
+          "$PIPELINE_PYTHON" -m venv --clear .venv-runner
           .venv-runner/bin/pip install --quiet --disable-pip-version-check \
             --upgrade -r requirements.txt
+
+          # Say so if yt-dlp ever stops moving again. It normally releases
+          # monthly, so a months-old version means something is holding it back.
+          .venv-runner/bin/python - <<'PY'
+          import datetime as dt
+          from yt_dlp.version import __version__ as version
+          print("yt-dlp", version)
+          released = dt.date(*map(int, version.split(".")[:3]))
+          age = (dt.date.today() - released).days
+          if age > 120:
+              print("::warning::yt-dlp %s is %d days old. This Python may be too "
+                    "old for current releases." % (version, age))
+          PY
 
       - name: Run pipeline
         id: pipeline
@@ -217,7 +252,10 @@ jobs:
             fi
             echo "Push failed (attempt $attempt of $ATTEMPTS). Retrying in ${delay}s..."
             sleep "$delay"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            # A conflicting rebase must be undone, or every later try fails
+            # from a half-rebased checkout.
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" \
+              || git rebase --abort 2>/dev/null || true
             attempt=$((attempt + 1))
             delay=$((delay * 3))
           done

@@ -190,6 +190,11 @@ def player_clients(cfg) -> List[str]:
     return [str(c) for c in (configured or ["default"])]
 
 
+# YouTube's signature challenges are JavaScript, so yt-dlp needs a runtime to
+# solve them. It only looks for deno unless told otherwise; this Mac has node.
+JS_RUNTIMES = {"deno": {}, "node": {}}
+
+
 def client_options(client: str) -> dict:
     """yt-dlp options selecting a specific YouTube player client.
 
@@ -198,9 +203,10 @@ def client_options(client: str) -> dict:
     when the default web client demands a sign-in from a datacenter address
     another client will often still answer.
     """
-    if not client or client == "default":
-        return {}
-    return {"extractor_args": {"youtube": {"player_client": [client]}}}
+    options: dict = {"js_runtimes": {k: dict(v) for k, v in JS_RUNTIMES.items()}}
+    if client and client != "default":
+        options["extractor_args"] = {"youtube": {"player_client": [client]}}
+    return options
 
 
 def fetch_title(video_id: str, timeout: int = 20) -> Optional[str]:

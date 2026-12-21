@@ -347,7 +347,7 @@ on their own budget, since writing the feed entry costs a single HEAD request.
 
 | `published` | live in the feed | done, never touched again |
 | `skipped` | filtered out or before the backfill cutoff | done, never touched again |
-| `parked` | failed `run.max_attempts` times in a row | ignored until you `--retry` it |
+| `parked` | failed `run.max_attempts` times in a row, then `run.daily_retries` daily tries | ignored until you `--retry` it |
 
 `state.json` is committed after every episode, so even a cancelled Actions job
 keeps everything that had already succeeded. The feed is validated as
@@ -401,7 +401,8 @@ one `<item>`, and `podcast.owner_email` is an address you can read.
 
 **yt-dlp fails on every video.** YouTube changed something; yt-dlp fixes these
 quickly. `requirements.txt` floats the version, so simply re-running the
-workflow installs the current release.
+workflow installs the current release. Check the version printed by the
+"Install dependencies" step: it needs Python 3.11+ to stay current.
 
 **A run failed but published nothing.** Look at the run summary — each failed
 video is listed with its error. Those videos are still queued.

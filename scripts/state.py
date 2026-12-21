@@ -12,8 +12,9 @@ uploaded   Audio is on archive.org but the feed entry was not written yet.
 published  Live in the RSS feed. Terminal.
 skipped    Deliberately excluded (backfill cutoff, title filter, too short).
            Terminal.
-parked     Failed run.max_attempts times in a row. No longer retried
-           automatically; unpark with `python -m scripts.run --retry <id>`.
+parked     Failed run.max_attempts times in a row, then run.daily_retries more
+           times at one try a day. No longer retried automatically; unpark
+           with `python -m scripts.run --retry <id>`.
 """
 
 from __future__ import annotations
@@ -28,6 +29,10 @@ from .config import STATE_PATH
 SCHEMA_VERSION = 1
 
 TERMINAL = {"published", "skipped"}
+
+# Gap between the slow retries. Under 24 hours so a run that lands a little
+# early still counts as the next day's try.
+SLOW_RETRY_HOURS = 20
 
 
 def _now() -> str:
@@ -74,7 +79,20 @@ class State:
         entry = self.get(video_id)
         return entry.get("status") if entry else None
 
-    def pending(self) -> List[dict]:
+    def _resting(self, entry: dict, slow_after: Optional[int]) -> bool:
+        """True while a repeatedly failing episode waits for its daily retry."""
+        if slow_after is None or entry.get("status") != "queued":
+            return False
+        if int(entry.get("attempts", 0)) < slow_after:
+            return False
+        try:
+            last = dt.datetime.fromisoformat(entry.get("last_attempt") or "")
+        except ValueError:
+            return False
+        age = dt.datetime.now(dt.timezone.utc) - last
+        return age < dt.timedelta(hours=SLOW_RETRY_HOURS)
+
+    def pending(self, slow_after: Optional[int] = None) -> List[dict]:
         """Work still to do, oldest video first.
 
         Oldest-first matters during a backfill: episodes then enter the feed in
@@ -91,11 +109,15 @@ class State:
         back to `backfill_rank`, assigned oldest-first when the queue was
         seeded. An empty date sorts before any real one, so a backfill drains
         ahead of newly discovered uploads.
+
+        With `slow_after`, an episode that has already failed that many times
+        is left out until SLOW_RETRY_HOURS have passed since its last try.
         """
         items = [
             dict(entry, video_id=vid)
             for vid, entry in self.videos.items()
             if entry.get("status") in ("queued", "uploaded")
+            and not self._resting(entry, slow_after)
         ]
         items.sort(
             key=lambda e: (

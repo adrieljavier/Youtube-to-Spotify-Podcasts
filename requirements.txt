@@ -1,6 +1,14 @@
 # yt-dlp changes fast and YouTube breaks old versions — float the version so
 # every Actions run installs the current release.
-yt-dlp>=2025.1.1
+#
+# The floor is deliberate. Current releases need Python 3.11+, and on an older
+# Python pip does not complain: it silently installs the last release that
+# still fits. That froze this pipeline on 2025.10.14 and every download started
+# returning 403 (Nov 29 - Dec 21, 2026). With a floor, pip fails loudly instead.
+#
+# [default] adds yt-dlp-ejs, the scripts yt-dlp needs (with node) to solve
+# YouTube's signature challenges.
+yt-dlp[default]>=2026.12.12
 internetarchive>=4.1.0
 PyYAML>=6.0
 requests>=2.32.0

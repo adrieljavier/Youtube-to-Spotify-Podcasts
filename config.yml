@@ -45,8 +45,13 @@ youtube:
   # client (the TV app, the embedded player, the mobile site) is gated
   # differently and usually still served.
   #
-  # These are tried in order until one works, per video. Re-measured against
-  # this channel on 2026-08-25, after YouTube broke android_vr on 2026-08-17
+  # These are tried in order until one works, per video. Re-measured on
+  # 2026-12-21 with yt-dlp 2026.12.12 on Python 3.11: `default` and `mweb` both
+  # download real audio-only streams; android, web_safari, tv and android_vr
+  # fail. The earlier "only android works" result below came from a yt-dlp that
+  # Python 3.9 had frozen at 2025.10.14.
+  #
+  # History: measured on 2026-08-25, after YouTube broke android_vr on 2026-08-17
   # (yt-dlp issue #17456) — it now returns "HTTP Error 403: Forbidden" on
   # every video, including ones it had successfully served weeks earlier.
   # `android` was the only client that still worked; mweb/web_safari/tv/
@@ -64,11 +69,11 @@ youtube:
   # If runs start failing with bot-check errors, reordering this list is the
   # first thing to try.
   player_clients:
-    - "android"
+    - "default"
     - "mweb"
     - "web_safari"
     - "tv"
-    - "default"
+    - "android"
     - "android_vr"
 
 site:
@@ -164,6 +169,8 @@ run:
   # Episodes re-encoded per run when the audio settings change. Each costs a
   # download plus an upload, so this is kept small and the work spreads out.
   max_reencode_per_run: 4
-  # A video that fails this many times in a row is parked and no longer
-  # retried automatically. Reset it with: python -m scripts.run --retry <id>
+  # A video that fails this many times in a row drops to one try a day.
   max_attempts: 5
+  # After this many daily tries it is parked and no longer retried
+  # automatically. Reset it with: python -m scripts.run --retry <id>
+  daily_retries: 14
