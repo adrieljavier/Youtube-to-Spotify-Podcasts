@@ -1,16 +1,23 @@
 {
   "discovery_failures": 0,
-  "updated_at": "2026-12-21T19:37:06+00:00",
+  "updated_at": "2026-12-22T01:10:28+00:00",
   "version": 1,
   "videos": {
     "-0rcMb9jV90": {
-      "attempts": 1,
+      "archive_identifier": "nlo-sermon--0rcMb9jV90",
+      "attempts": 0,
+      "audio_bytes": 44064361,
+      "audio_url": "https://archive.org/download/nlo-sermon--0rcMb9jV90/-0rcMb9jV90.mp3",
+      "duration_seconds": 2712,
+      "encoded_channels": 1,
+      "encoded_kbps": 128,
       "first_seen": "2026-12-20T19:10:11+00:00",
       "last_attempt": "2026-12-21T19:14:34+00:00",
-      "last_error": "No player client could download -0rcMb9jV90 (tried: android, mweb, web_safari, tv, default, android_vr). Last error: ERROR: unable to download video data: HTTP Error 403: Forbidden",
       "published": "2026-12-20T18:16:35+00:00",
-      "status": "queued",
-      "title": "He Will Be Called... | Series: Name Above | Isaiah 9:2, 6 | Steve Abraham"
+      "published_at": "2026-12-22T01:10:27+00:00",
+      "status": "published",
+      "title": "He Will Be Called... | Series: Name Above | Isaiah 9:2, 6 | Steve Abraham",
+      "uploaded_at": "2026-12-22T01:09:37+00:00"
     },
     "-EVi9p4Dp10": {
       "attempts": 0,
@@ -985,12 +992,20 @@
       "title": "The Gospel is meant to be shared, not meant to be kept our ourselves. It is the GREATEST news ever!"
     },
     "K2QB30Xdirg": {
+      "archive_identifier": "nlo-sermon-K2QB30Xdirg",
       "attempts": 0,
+      "audio_bytes": 36771477,
+      "audio_url": "https://archive.org/download/nlo-sermon-K2QB30Xdirg/K2QB30Xdirg.mp3",
+      "duration_seconds": 2238,
+      "encoded_channels": 1,
+      "encoded_kbps": 128,
       "first_seen": "2026-12-17T21:04:08+00:00",
       "last_attempt": "2026-12-18T02:32:01+00:00",
       "published": "2026-12-13T18:16:37+00:00",
-      "status": "queued",
-      "title": "It Just Takes OthNiEl | Series: The Story Changer | Judges 3:7-11 | Steve Abraham"
+      "published_at": "2026-12-22T01:08:14+00:00",
+      "status": "published",
+      "title": "It Just Takes OthNiEl | Series: The Story Changer | Judges 3:7-11 | Steve Abraham",
+      "uploaded_at": "2026-12-22T01:07:21+00:00"
     },
     "KAB8iQJ25NA": {
       "attempts": 0,
@@ -1738,6 +1753,14 @@
       "status": "skipped",
       "title": "PASTOR STEVE ABRAHAM // I'M DONE WITH FAKE"
     },
+    "__hixXzxgKI": {
+      "attempts": 0,
+      "first_seen": "2026-12-22T01:02:38+00:00",
+      "published": "2026-12-21T20:00:32+00:00",
+      "skip_reason": "title does not match the sermon pattern '\\\\|'",
+      "status": "skipped",
+      "title": "You don't get a testimony without a test."
+    },
     "_nVgyypEyHs": {
       "attempts": 0,
       "first_seen": "2026-08-06T23:31:08+00:00",
@@ -1805,12 +1828,20 @@
       "title": "PASTOR ANDREW CARROLL // WALKING IN THE DARK"
     },
     "bYhgIOKVdTg": {
+      "archive_identifier": "nlo-sermon-bYhgIOKVdTg",
       "attempts": 0,
+      "audio_bytes": 48222348,
+      "audio_url": "https://archive.org/download/nlo-sermon-bYhgIOKVdTg/bYhgIOKVdTg.mp3",
+      "description": "Where do you need to grow? Three leaders at New Life Oxnard: Tony Lyons, Jennifer Whitted and Terrell Penny, each share a short message on growing in your faith and trusting God when life is hard. Tony walks through 2 Peter 3:18 and shows how to grow in grace and get to know Jesus, not just know about Him. Jennifer talks about living in this world without being shaped by it, and Terrell shares from Mark 9 how a simple prayer, \"Lord, help,\" meets us when we feel desperate.\n\nShare it with someone who's ready to grow.\n\nNew Life Community Church (New Life Oxnard)\n1251 North Rice Avenue, Oxnard, CA 93030\nSundays at 8:30am, 10:15am and 12:00pm\n\nChurch Copyright License\u00ae (CCLI): 1377750\nCCLI Streaming License\u00ae: CSPL077395",
+      "duration_seconds": 2969,
+      "encoded_channels": 1,
+      "encoded_kbps": 128,
       "first_seen": "2026-11-29T17:14:15+00:00",
       "last_attempt": "2026-12-18T02:30:44+00:00",
       "published": "2026-11-29T16:31:38+00:00",
-      "status": "queued",
-      "title": "Voices of Leadership | Tony Lyons, Jennifer Whitted, Terrell Penny"
+      "status": "uploaded",
+      "title": "Voices of Leadership | Tony Lyons, Jennifer Whitted, Terrell Penny",
+      "uploaded_at": "2026-12-22T01:03:35+00:00"
     },
     "bZPtMNKsxHQ": {
       "attempts": 0,
@@ -2552,12 +2583,20 @@
       "title": "PASTOR STEVE ABRAHAM // OVERWHELMED BUT NOT OVERCOME"
     },
     "rqlicYLYXZ0": {
+      "archive_identifier": "nlo-sermon-rqlicYLYXZ0",
       "attempts": 0,
+      "audio_bytes": 42512582,
+      "audio_url": "https://archive.org/download/nlo-sermon-rqlicYLYXZ0/rqlicYLYXZ0.mp3",
+      "description": "Is it okay to have doubts about God? In week five of The Story Changer, Pastor Steve Abraham of New Life Oxnard walks through John 20:24-29, where Thomas gets labeled for one moment of doubt and Jesus still shows up for him. He shows that Jesus doesn't shame your doubt, so you don't have to stay stuck in it or let a label from your past define you.\n\nShare it with someone who's been carrying doubts or an old label.\n\nNew Life Community Church (New Life Oxnard)\n1251 North Rice Avenue, Oxnard, CA 93030\nSundays at 8:30am, 10:15am and 12:00pm\n\nChurch Copyright License\u00ae (CCLI): 1377750\nCCLI Streaming License\u00ae: CSPL077395",
+      "duration_seconds": 2587,
+      "encoded_channels": 1,
+      "encoded_kbps": 128,
       "first_seen": "2026-12-17T21:04:08+00:00",
       "last_attempt": "2026-12-18T02:31:23+00:00",
       "published": "2026-12-06T18:16:35+00:00",
-      "status": "queued",
-      "title": "Breaking the Label of Your Past | Series: The Story Changer | John 20:24-29 | Steve Abraham"
+      "status": "uploaded",
+      "title": "Breaking the Label of Your Past | Series: The Story Changer | John 20:24-29 | Steve Abraham",
+      "uploaded_at": "2026-12-22T01:05:21+00:00"
     },
     "s1D4Ecoz7sY": {
       "attempts": 0,
