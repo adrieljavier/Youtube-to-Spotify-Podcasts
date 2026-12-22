@@ -1,6 +1,6 @@
 {
   "discovery_failures": 0,
-  "updated_at": "2026-12-22T16:58:29+00:00",
+  "updated_at": "2026-12-22T21:42:51+00:00",
   "version": 1,
   "videos": {
     "-0rcMb9jV90": {
@@ -61,6 +61,14 @@
       "skip_reason": "title does not match the sermon pattern '\\\\|'",
       "status": "skipped",
       "title": "There are no shortcuts when we follow Jesus.  #faith #love #hope #sermon #inspiration #motivation"
+    },
+    "0WmUa6yNEZc": {
+      "attempts": 0,
+      "first_seen": "2026-12-22T21:42:51+00:00",
+      "published": "2026-12-22T20:00:28+00:00",
+      "skip_reason": "title does not match the sermon pattern '\\\\|'",
+      "status": "skipped",
+      "title": "If God is not wrong, why are you stressed out?"
     },
     "0ZM-c51hR_o": {
       "attempts": 0,
