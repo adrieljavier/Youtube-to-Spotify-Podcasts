@@ -1,6 +1,6 @@
 {
   "discovery_failures": 0,
-  "updated_at": "2026-12-23T17:58:33+00:00",
+  "updated_at": "2026-12-23T21:39:02+00:00",
   "version": 1,
   "videos": {
     "-0rcMb9jV90": {
@@ -904,6 +904,14 @@
       "skip_reason": "before backfill cutoff",
       "status": "skipped",
       "title": "What Really Matters: Living Beyond Me"
+    },
+    "IK8M08jOASk": {
+      "attempts": 0,
+      "first_seen": "2026-12-23T21:39:02+00:00",
+      "published": "2026-12-23T20:00:33+00:00",
+      "skip_reason": "title does not match the sermon pattern '\\\\|'",
+      "status": "skipped",
+      "title": "The very thing I was searching for, I already had. God is still with you."
     },
     "IO1vBBj57h4": {
       "attempts": 0,
