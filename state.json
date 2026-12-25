@@ -1,6 +1,6 @@
 {
   "discovery_failures": 0,
-  "updated_at": "2026-12-24T23:37:26+00:00",
+  "updated_at": "2026-12-25T01:58:39+00:00",
   "version": 1,
   "videos": {
     "-0rcMb9jV90": {
@@ -623,9 +623,9 @@
       "title": "WHILE I\"M WAITING // NEW LIFE WORSHIP"
     },
     "BK04d4uQb8k": {
-      "attempts": 2,
+      "attempts": 3,
       "first_seen": "2026-12-24T21:43:37+00:00",
-      "last_attempt": "2026-12-24T23:37:26+00:00",
+      "last_attempt": "2026-12-25T01:58:39+00:00",
       "last_error": "Could not read metadata for BK04d4uQb8k (tried player clients: default, mweb, web_safari, tv, android, android_vr). Last error: ERROR: [youtube] BK04d4uQb8k: Premieres in 2 days",
       "published": "2026-12-24T19:29:29+00:00",
       "status": "queued",
@@ -831,6 +831,14 @@
       "skip_reason": "before backfill cutoff",
       "status": "skipped",
       "title": "Life Is Hard: Don't Quit | Bernie Federmann"
+    },
+    "GpOggaHvXOw": {
+      "attempts": 0,
+      "first_seen": "2026-12-25T01:56:05+00:00",
+      "published": "2026-12-25T00:03:30+00:00",
+      "skip_reason": "title does not match the sermon pattern '\\\\|'",
+      "status": "skipped",
+      "title": "Christmas Eve"
     },
     "GpOjT586nlc": {
       "attempts": 0,
