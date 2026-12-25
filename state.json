@@ -1,6 +1,6 @@
 {
-  "discovery_failures": 0,
-  "updated_at": "2026-12-25T01:58:39+00:00",
+  "discovery_failures": 1,
+  "updated_at": "2026-12-25T06:30:41+00:00",
   "version": 1,
   "videos": {
     "-0rcMb9jV90": {
@@ -623,9 +623,9 @@
       "title": "WHILE I\"M WAITING // NEW LIFE WORSHIP"
     },
     "BK04d4uQb8k": {
-      "attempts": 3,
+      "attempts": 4,
       "first_seen": "2026-12-24T21:43:37+00:00",
-      "last_attempt": "2026-12-25T01:58:39+00:00",
+      "last_attempt": "2026-12-25T06:30:41+00:00",
       "last_error": "Could not read metadata for BK04d4uQb8k (tried player clients: default, mweb, web_safari, tv, android, android_vr). Last error: ERROR: [youtube] BK04d4uQb8k: Premieres in 2 days",
       "published": "2026-12-24T19:29:29+00:00",
       "status": "queued",
